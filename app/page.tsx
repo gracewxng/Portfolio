@@ -1,229 +1,34 @@
-// Import Next.js Link for client-side routing
-import Link from "next/link";
+"use client";
 
-// Import React
-import React from "react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Heart, Folder, Mail, Github, Linkedin, Briefcase, User, X, Minus, Maximize2, ArrowRight } from "lucide-react";
 
-// Import Particles background component
-import Particles from "./components/particles";
-
-// Import Image component for optimized image loading
-import Image from "next/image";
-
-// Import floating chatbot component
-import { ChatBot } from "./components/chatBot";
-
-// Top navigation links
-const navigation = [
-  { name: "Experience", href: "/experience" },
-  { name: "Projects", href: "/projects" },
-  { name: "Contact", href: "/contact" },
+const experiences = [
+  { company: "Rippling", website: "https://www.rippling.com/", logo: "/company-logos/rippling.png", role: "Incoming Software Engineer Intern", date: "SUMMER 2027", detail: "San Francisco Bay Area", incoming: true },
+  { company: "Apollo.io", website: "https://www.apollo.io/", logo: "/company-logos/apollo.png", role: "Incoming Software Engineer Intern", date: "WINTER 2027", detail: "San Francisco Bay Area", incoming: true },
+  { company: "Terra Dygital", website: "https://www.terradygital.com/", logo: "/company-logos/terra.png", role: "Software Developer Intern", date: "MAY – DEC 2026", detail: "Vancouver, British Columbia" },
+  { company: "Fraser River Junk Removal", logo: "/company-logos/fraser.png", role: "Software Engineer Intern", date: "SEP – DEC 2025", detail: "Vancouver, British Columbia" },
+  { company: "Craeftig App Inc.", logo: "/company-logos/craeftig.png", role: "Software Engineer Intern", date: "MAY — AUG 2025", detail: "Vancouver, British Columbia" },
 ];
-
-// Home page component
+function Bar({ title }: { title: string }) { return <div className="window-bar"><span>♡ &nbsp; {title}</span><span className="window-controls" aria-hidden="true"><Minus size={12}/><Maximize2 size={10}/><X size={13}/></span></div>; }
 export default function Home() {
-  return (
-    <div className="flex flex-col items-center w-screen min-h-screen overflow-auto bg-gradient-to-tl from-pink-100 via-pink-200 to-pink-300 relative">
-      
-      {/* Top-right navigation menu */}
-      <nav className="absolute top-6 right-6 flex gap-4">
-        {navigation.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="px-4 py-2 text-sm md:text-base bg-white text-pink-600 rounded-lg shadow-md hover:bg-pink-500 hover:text-white transition duration-300"
-          >
-            {item.name}
-          </Link>
-        ))}
-      </nav>
-
-      {/* Animated particles background */}
-      <Particles className="absolute inset-0 -z-10 animate-fade-in duration-20" quantity={100} />
-
-      {/* Main hero section: intro and headshot */}
-      <div className="flex flex-col md:flex-row items-center max-w-5xl px-6 space-y-8 md:space-y-0 md:space-x-12 mt-16">
-        
-        {/* Left: Name, About Me, Button */} 
-        <div className="text-center md:text-left max-w-lg">
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold text-white">
-            Grace Wang
-          </h1>
-          <p className="text-lg md:text-xl text-pink-600 mt-2">
-            Business + Computer Science @ UBC
-          </p>
-
-          {/* About Me paragraph */}
-          <p className="mt-3 text-lg md:text-l text-gray-600">
-            Hi! My name is Grace and I am a third-year Business and Computer Science student at UBC.
-            I'm passionate about software engineering, education, healthcare, and building meaningful projects 
-            that make an impact. I love exploring new technologies 
-            and combining business knowledge with technical expertise to solve real-world problems.
-            <br /><br />
-            Chat with me using the message icon in the bottom right corner!
-          </p>
-
-          {/* Contact button */}
-          <div className="mt-6">
-            <Link
-              href="/contact"
-              className="px-6 py-3 text-lg font-medium bg-white text-pink-600 rounded-lg shadow-md hover:bg-pink-500 hover:text-white transition duration-300"
-            >
-              Get in Touch!
-            </Link>
-          </div>
+  const [tab, setTab] = useState("experience");
+  const [note, setNote] = useState(false);
+  useEffect(() => { if (new URLSearchParams(window.location.search).get("section") === "projects") setTab("projects"); }, []);
+  return <div className="desktop">
+    <header className="topbar"><a className="brand" href="#home"><Heart size={17} fill="currentColor"/> grace's life diary</a><a href="mailto:wanggrace730@gmail.com">say hello ↗</a></header>
+    <main id="home">
+      <div className="desktop-heading"><span>✧ &nbsp; welcome, make yourself at home &nbsp; ✧</span></div>
+      <div className="workspace">
+        <aside className="desktop-icons" aria-label="Quick navigation">
+          <a href="#about"><span><User/></span>about me</a><a href="#work" onClick={()=>setTab("experience")}><span><Briefcase/></span>experience</a><a href="#work" onClick={()=>setTab("projects")}><span><Folder/></span>projects</a><a href="mailto:wanggrace730@gmail.com"><span><Mail/></span>let's talk</a>
+        </aside>
+        <div className="main-column">
+          <section className="window hero-window" id="about"><Bar title="a little introduction"/><div className="address-bar"><span>⌂</span><span>grace.wang / about-me</span><Heart size={13}/></div><div className="hero-content"><div className="intro"><div className="eyebrow"><span/> HELLO, WORLD. I'M</div><h1>Grace Wang<span>✧</span></h1><p className="intro-copy">CS + Business @ UBC</p><a className="instagram-link" href="https://www.instagram.com/graceslifediary/" target="_blank" rel="noreferrer">a glimpse into my life <ArrowUpRight size={13} aria-hidden="true"/></a><a className="primary-button" href="#work" onClick={()=>setTab("experience")}>my experience <ArrowRight size={16}/></a></div><div className="portrait-area"><span className="portrait-sparkle">✧</span><div className="photo"><div className="portrait-crop"><img src="/grace-portrait-4678.jpg" alt="Grace Wang"/></div><span>hi, i'm grace! ♡</span></div></div></div><div className="hero-footer"><span>⌖ &nbsp; University of British Columbia</span><span>♡ &nbsp; thoughtful code, meaningful impact</span></div></section>
+          <section className="window work-window" id="work"><Bar title="things i've been up to"/><div className="tabs" role="tablist" aria-label="Portfolio sections"><button role="tab" aria-selected={tab==="experience"} onClick={()=>setTab("experience")}><Briefcase size={15}/> experience</button><button role="tab" aria-selected={tab==="projects"} onClick={()=>setTab("projects")}><Folder size={15}/> selected projects</button><span>always learning, always building ✧</span></div><div className="work-content">{tab==="experience" ? <><div className="section-heading"><div><h2 className="eyebrow">MY JOURNEY SO FAR</h2></div><span className="small-sticker">work diary ♡</span></div><div className="experience-list">{experiences.map((e)=><article className="experience-row" key={e.company}><span className="company-icon"><img src={e.logo} alt="" width={35} height={35}/></span><div><h3>{e.website ? <a className="company-link" href={e.website} target="_blank" rel="noreferrer">{e.company}<ArrowUpRight size={12} aria-hidden="true"/></a> : e.company}{e.incoming && <span className="incoming">UP NEXT</span>}</h3><p>{e.role}</p><p className="experience-detail">{e.detail}</p></div><time>{e.date}</time></article>)}</div></> : <><div className="section-heading"><div><h2 className="eyebrow">a few things i've made</h2></div><Heart size={24}/></div><div className="project-grid">{[{name:"PupTalk",icon:"✿",stack:"JAVASCRIPT · OPENAI API",copy:"A Chrome extension that transforms webpage text with AI.",url:"https://github.com/gracewxng/PupTalk"},{name:"FitSphere",icon:"✳",stack:"REACT · JAVASCRIPT",copy:"A beginner-friendly fitness site with interactive diagrams.",url:"https://github.com/gracewxng/FitSphere"}].map(p=><a className="project-card" key={p.name} href={p.url} target="_blank" rel="noreferrer"><div className="project-art">{p.icon}<ArrowUpRight size={20}/></div><span className="eyebrow">{p.stack}</span><h3>{p.name}</h3><p>{p.copy}</p><span className="project-link">Open project <ArrowUpRight size={14}/></span></a>)}</div></>}</div><div className="window-bottom">{tab==="experience" ? `${experiences.length} chapters & counting` : "02 selected projects"}<span>built with care ♡</span></div></section>
         </div>
-
-        {/* Right: Headshot image */}
-        <div className="w-48 h-48 md:w-64 md:h-64 lg:w-72 lg:h-72 rounded-full overflow-hidden shadow-lg border-4 border-white transform transition duration-500 hover:scale-105 hover:shadow-xl">
-          <Image
-            src="/headshot.png"
-            alt="Grace Wang Headshot"
-            width={300} 
-            height={300}
-            className="object-cover"
-          />
-        </div>
-      </div>
-
-      {/* Experience highlights section */}
-      <div className="mt-12 w-full px-6 max-w-5xl">
-        <h2 className="text-3xl font-bold text-white text-center mb-8">Experience Highlights</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {[
-            {
-              title: "Software Engineer Intern",
-              company: "Craeftig App Inc.",
-              date: "May 2025 – Aug 2025",
-              description: "💻 Improved performance and reliability of a cross-platform mobile app by diagnosing bugs, implementing UI features, and automating deployments with CI/CD and AWS, reducing release times by 30%.",
-            },
-            {
-              title: "Software Engineer",
-              company: "Sustaingineering UBC",
-              date: "Jan 2025 – Present",
-              description: "🌱 Built a real-time sensor data visualization tool using TypeScript, Next.js, and Python, with backend processing via Pandas/NumPy and an SQL database deployed on Raspberry Pi, achieving 95% user satisfaction.",
-            },
-          ].map((exp, index) => (
-            <div
-              key={index}
-              className="p-6 bg-white rounded-lg shadow-md transform transition duration-500 hover:scale-105 hover:shadow-xl"
-            >
-              <h3 className="text-xl font-semibold text-pink-600 mb-1">{exp.title}</h3>
-              <h4 className="text-md font-medium text-gray-700">{exp.company}</h4>
-              <p className="text-sm text-gray-500 italic">{exp.date}</p>
-              <p className="mt-2 text-gray-700">{exp.description}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Featured Projects section */}
-      <div className="mt-12 w-full px-6 max-w-5xl">
-        <h2 className="text-3xl font-bold text-white text-center mb-8">Featured Projects</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-              {
-                title: "Portfolio",
-                description: "Next.js, Tailwind CSS, Upstash, OpenAI API<br /><br />Designed and developed a personal portfolio website...",
-                href: "https://gracewang.vercel.app/",
-                date: new Date().toISOString(),
-              },
-              {
-                title: "PupTalk",
-                description: "OpenAI API, JavaScript, HTML, CSS<br /><br />Built a Chrome extension that transforms webpage text...",
-                href: "https://github.com/gracewxng/PupTalk",
-                date: "2025-02-10",
-              },
-              {
-                title: "FitSphere",
-                description: "React, JavaScript, HTML, CSS<br /><br />Created a beginner-friendly fitness site with interactive diagrams...",
-                href: "https://github.com/gracewxng/FitSphere",
-                date: "2024-03-23",
-              },
-          ].map((project) => (
-            <a
-              key={project.title}
-              href={project.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block p-6 bg-white rounded-lg shadow-md transform transition duration-500 hover:scale-105 hover:shadow-xl"
-            >
-              <h3 className="text-xl font-semibold text-pink-600 mb-2">{project.title}</h3>
-
-              {/* First line of the description */}
-              <p className="text-sm text-gray-500 mb-2">
-                {project.description.split('<br /><br />')[0]}
-              </p>
-
-              {/* Second paragraph */}
-              <p className="text-sm text-gray-700">
-                {project.description.split('<br /><br />')[1]}
-              </p>
-
-              {/* Project date */}
-              <p className="mt-2 text-xs text-gray-400">
-                {Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(
-                  new Date(project.date)
-                )}
-              </p>
-            </a>
-          ))}
-        </div>
-
-        {/* See more projects button */}
-        <div className="mt-8 text-center">
-          <Link
-            href="/projects"
-            className="inline-block px-6 py-2 text-sm font-medium text-pink-600 bg-white rounded-lg shadow-md hover:bg-pink-500 hover:text-white transition duration-300"
-          >
-            See More Projects →
-          </Link>
-        </div>
-      </div>
-
-      {/* "More About Me" dashboard section */}
-      <div className="w-full bg-transparent py-6 mt-12">
-        <h2 className="text-3xl font-bold text-white text-center mb-8">More About Me</h2>
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 px-6 text-center">
-          
-          {/* Skills */}
-          <div className="p-4 bg-white rounded-lg shadow-md transform transition duration-500 hover:scale-105 hover:shadow-xl">
-            <h2 className="text-lg font-bold text-pink-600">Skills</h2>
-            <p className="text-gray-700">
-              👩🏻‍💻 Programming: Java, C/C++, Python, SQL <br />
-              🛠️ Tools: Figma, IntelliJ, VSCode, GitHub <br />
-              🧪 Testing: JUnit, GDB <br />
-              🖥️ Web: React, HTML, CSS, JS, TypeScript, Node, Next
-            </p>
-          </div>
-
-          {/* Hobbies */}
-          <div className="p-4 bg-white rounded-lg shadow-md transform transition duration-500 hover:scale-105 hover:shadow-xl">
-            <h2 className="text-lg font-bold text-pink-600">Hobbies</h2>
-            <p className="text-gray-700">
-              💃🏻 Dancing <br />
-              ☕️ Cafe Hopping <br />
-              🎬 Video Editing <br />
-              📲 Content Creation
-            </p>
-          </div>
-
-          {/* Current obsessions */}
-          <div className="p-4 bg-white rounded-lg shadow-md transform transition duration-500 hover:scale-105 hover:shadow-xl">
-            <h2 className="text-lg font-bold text-pink-600">Current Obsessions</h2>
-            <p className="text-gray-700">
-              🍵 Matcha Lattes <br />
-              🌷 Pink Tulips <br />
-              🐰 Cinnamoroll <br />
-              🏈 NFL <br />
-              🎥 How I Met Your Mother
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Chatbot (bottom right floating message bubble) */}
-      <ChatBot />
-    </div>
-  );
+        <aside className="side-column"><section className="window status-window"><Bar title="status.txt"/><div className="status-content"><div className="status-flower" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M24 5v38M5 24h38M10.5 10.5l27 27m0-27-27 27" fill="none" stroke="currentColor" strokeWidth="2.5"/></svg></div><span className="eyebrow">NEXT ADVENTURE</span><h2>Rippling</h2><p>Incoming Software Engineer Intern<br/>Summer 2027</p><span className="status-pill"><span/> a new chapter loading...</span></div></section><section className="note"><span className="tape"/><span className="eyebrow">OFF THE CLOCK</span><h2>little things i love</h2><ul><li>🍵 an iced matcha</li><li>🌷 a bunch of tulips and lilies</li><li>♫ the dance studio</li><li>☕ a cute cafe</li><li>🎬 content creation</li></ul><span className="note-heart">♡</span></section><section className="window links-window"><Bar title="find me online"/><a href="https://github.com/gracewxng" target="_blank" rel="noreferrer"><Github size={17}/> GitHub <ArrowUpRight size={14}/></a><a href="https://www.linkedin.com/in/grace-wang-a338ab217/" target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn <ArrowUpRight size={14}/></a><a href="mailto:wanggrace730@gmail.com"><Mail size={17}/> Email me <ArrowUpRight size={14}/></a></section></aside>
+      </div><footer><span>© {new Date().getFullYear()} Grace Wang</span><span>thanks for stopping by. come back soon ♡</span><button onClick={()=>setNote(!note)} aria-expanded={note}>a little reminder ✧</button></footer>{note && <div className="reminder" role="status">Good things take time. Keep making things you care about. ♡<button onClick={()=>setNote(false)} aria-label="Close reminder"><X size={15}/></button></div>}
+    </main><div className="taskbar"><span><Heart size={14} fill="currentColor"/> graceOS</span><a href="#home">♡ &nbsp; my portfolio</a><span>made with love &nbsp; ✧</span></div>
+  </div>;
 }
