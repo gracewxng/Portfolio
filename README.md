@@ -1,67 +1,24 @@
-# 🎀 Grace Wang’s Portfolio
+# Grace Wang · grace's life diary
 
-Welcome to my personal portfolio website — a place where I combine design, functionality, and a touch of AI to share who I am and what I build.
+I'm Grace, a Computer Science and Business student at the University of British Columbia. My portfolio brings together my software experience, selected projects, and a glimpse into my life in a pink, retro desktop.
 
-🔗 **Live Demo**: [gracewang.vercel.app](https://gracewang.vercel.app)
+- **[Visit the live portfolio](https://gracewang.vercel.app)** for my latest experience and projects.
+- **[A glimpse into my life](https://www.instagram.com/graceslifediary/)** on Instagram.
+- **[Connect on LinkedIn](https://www.linkedin.com/in/grace-wang-a338ab217/)**.
 
----
+## About this repository
 
-## 🖥️ Overview
+This repository contains the earlier Next.js portfolio, including its original chatbot and contact tools. The redesigned portfolio is deployed separately on Vercel. Use the live link above to see the current design.
 
-This portfolio was built with modern web technologies like **Next.js**, **Tailwind CSS**, **Upstash**, and the **OpenAI API**. It’s a showcase of:
+## Run the repository locally
 
-- My background and experiences  
-- Technical projects  
-- A custom-built AI chatbot 
-- Ways to connect with me  
+With Node.js and pnpm installed, run:
 
-Whether you’re a recruiter, collaborator, or just curious — take a scroll!
+```sh
+pnpm install
+pnpm dev
+```
 
----
+Open [localhost:3000](http://localhost:3000). For features that need credentials, use [`.env.example`](.env.example) as a starting point. Keep real credentials in `.env.local`.
 
-## 🔧 Tech Stack
-
-- **Framework**: Next.js (App Router)  
-- **Styling**: Tailwind CSS  
-- **Database / KV Store**: Upstash Redis  
-- **AI Integration**: OpenAI API  
-- **Hosting**: Vercel  
-- **Icons**: Lucide
-
----
-
-## ✨ Key Features
-
-- 🎨 Clean, responsive design
-- 🤖 Custom-built Chatbot using OpenAI  
-- 📄 Dynamic pages for experiences, projects, and contact  
-- 📨 Email integration with form
-- ⚡ Deployed with Vercel  
-
----
-
-## 🖼️ Screenshots
-
-### 🔹 Home Page  
-![Homepage1](public/homepage1.png)  
-![Homepage2](public/homepage2.png)  
-
-### 🔹 AI Grace Chatbot
-![Chatbot](public/chatbot.png)  
-
-### 🔹 Experience Timeline  
-![Experiences](public/experiences.png)  
-
-### 🔹 Projects Gallery  
-![Projects](public/projects.png)  
-
-### 🔹 Contact Page 
-![Contact](public/contact.png)  
-
----
-
-## 🛣️ Future Improvements
-
-- Add light/dark mode toggle
-- Expand blog functionality
-- Add analytics dashboard
+[MIT License](LICENSE)
