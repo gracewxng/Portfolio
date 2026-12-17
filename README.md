@@ -1,1 +1,1 @@
-welcome to graces life diary
+![welcome to grace’s life diary](life-diary-banner.svg)
