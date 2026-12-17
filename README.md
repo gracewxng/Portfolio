@@ -1,24 +1,27 @@
-# Grace Wang · grace's life diary
+# hi, i'm grace ♡
 
-I'm Grace, a Computer Science and Business student at the University of British Columbia. My portfolio brings together my software experience, selected projects, and a glimpse into my life in a pink, retro desktop.
+Welcome to **grace’s life diary**, my little pink corner of the internet.
 
-- **[Visit the live portfolio](https://gracewang.vercel.app)** for my latest experience and projects.
-- **[A glimpse into my life](https://www.instagram.com/graceslifediary/)** on Instagram.
-- **[Connect on LinkedIn](https://www.linkedin.com/in/grace-wang-a338ab217/)**.
+### `status.txt`
 
-## About this repository
+💌 incoming software engineer intern @ [Rippling](https://www.rippling.com/) · summer 2027  
+💌 incoming software engineer intern @ [Apollo.io](https://www.apollo.io/) · winter 2027  
+💻 software developer intern @ [Terra Dygital](https://www.terradygital.com/)  
+↳ previously @ Fraser River Junk Removal & Craeftig App Inc.
 
-This repository contains the earlier Next.js portfolio, including its original chatbot and contact tools. The redesigned portfolio is deployed separately on Vercel. Use the live link above to see the current design.
+### `school.txt`
 
-## Run the repository locally
+🎓 CS + Business @ UBC
 
-With Node.js and pnpm installed, run:
+### `find me online`
 
-```sh
-pnpm install
-pnpm dev
-```
+[my portfolio ↗](https://gracewang.vercel.app) · [linkedin ↗](https://www.linkedin.com/in/grace-wang-a338ab217/) · [a glimpse into my life ↗](https://www.instagram.com/graceslifediary/)
 
-Open [localhost:3000](http://localhost:3000). For features that need credentials, use [`.env.example`](.env.example) as a starting point. Keep real credentials in `.env.local`.
+<details>
+<summary>about this repo</summary>
 
-[MIT License](LICENSE)
+This repo contains the earlier Next.js portfolio. To run it locally, install Node.js and pnpm, then run `pnpm install` and `pnpm dev`. Open [localhost:3000](http://localhost:3000). For features that require credentials, see [`.env.example`](.env.example).
+
+[Visit the live portfolio](https://gracewang.vercel.app) for the current design.
+
+</details>
