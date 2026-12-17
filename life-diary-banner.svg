@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="248" viewBox="0 0 760 248" role="img" aria-labelledby="title">
+  <title id="title">welcome to graces life diary</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#eabed0" opacity=".65"/></pattern>
+    <linearGradient id="bar" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f5c4d7"/><stop offset="1" stop-color="#e9a2bf"/></linearGradient>
+    <path id="heart" d="M0 4c0-4 5-5 7-1 2-4 7-3 7 1 0 3-7 8-7 8S0 7 0 4Z"/>
+    <path id="sparkle" d="M0-9Q1-1 9 0 1 1 0 9-1 1-9 0-1-1 0-9Z"/>
+  </defs>
+  <rect x="1" y="1" width="758" height="246" rx="17" fill="#fae2ec" stroke="#deb0c3"/>
+  <rect x="2" y="2" width="756" height="244" rx="16" fill="url(#grid)"/>
+  <rect x="94" y="43" width="584" height="174" rx="11" fill="#c97298" opacity=".22"/>
+  <rect x="88" y="36" width="584" height="174" rx="11" fill="#fff8fb" stroke="#d991af" stroke-width="1.5"/>
+  <path d="M99 36h562a11 11 0 0 1 11 11v23H88V47a11 11 0 0 1 11-11Z" fill="url(#bar)" stroke="#d991af" stroke-width="1.5"/>
+  <use href="#heart" x="105" y="46" fill="#8a3d5e"/>
+  <text x="129" y="58" fill="#71384c" font-family="monospace" font-size="13">welcome.txt</text>
+  <path d="M601 56h9m10-6h8v8h-8zm19 0 8 8m0-8-8 8" stroke="#8a3d5e" stroke-width="1.4" fill="none"/>
+  <text x="380" y="123" text-anchor="middle" fill="#a8577b" font-family="monospace" font-size="15" letter-spacing="3">W E L C O M E  T O</text>
+  <text x="380" y="171" text-anchor="middle" fill="#71384c" font-family="Georgia,serif" font-size="47" font-style="italic">grace’s life diary</text>
+  <use href="#sparkle" x="148" y="141" fill="#c76c92"/><use href="#sparkle" x="612" y="141" fill="#c76c92"/>
+  <use href="#sparkle" x="50" y="194" fill="#c76c92"/><use href="#heart" x="700" y="32" fill="#c76c92"/>
+</svg>
